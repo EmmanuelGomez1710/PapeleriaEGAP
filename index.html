@@ -117,6 +117,39 @@ font-size:15px;
   line-height: 1.05 !important;
 }
 </style>
+
+<style id="egap-sticky-scroll-reveal">
+  /* Navegación fija y compacta durante el recorrido */
+  #navbar{
+    position:sticky!important;top:0!important;z-index:1000!important;
+    transition:box-shadow .3s ease,background-color .3s ease;
+    background:rgba(255,255,255,.94)!important;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  #navbar.nav-scrolled{box-shadow:0 10px 28px rgba(25,60,90,.13);background:rgba(255,255,255,.98)!important}
+  #navbar .max-w-7xl{transition:padding .3s ease}
+  #navbar.nav-scrolled .max-w-7xl{padding-top:8px!important;padding-bottom:8px!important}
+  #navbar img{transition:width .3s ease,height .3s ease}
+  #navbar.nav-scrolled img{width:58px!important;height:58px!important}
+  #app section[id],#app section{scroll-margin-top:112px}
+  #egap-scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1100;background:linear-gradient(90deg,#9cccf0,#1976D2);pointer-events:none}
+  /* Aparición al entrar en pantalla; se reinicia al salir para animar al subir y bajar */
+  #products-grid .product-card{opacity:1!important;transform:none!important;filter:none!important}
+  #products-grid,#products-grid *{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important}
+  #app .egap-reveal{opacity:0;transform:translate3d(0,34px,0);filter:blur(2px);
+    transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1),filter .72s ease;
+    will-change:opacity,transform,filter}
+  #app .egap-reveal.egap-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+  #app .egap-reveal.egap-left{transform:translate3d(-34px,0,0)}
+  #app .egap-reveal.egap-right{transform:translate3d(34px,0,0)}
+  #app .egap-reveal.egap-left.egap-visible,#app .egap-reveal.egap-right.egap-visible{transform:translate3d(0,0,0)}
+  #app .product-card.egap-reveal{transition-delay:var(--egap-delay,0ms)}
+  @media(prefers-reduced-motion:reduce){
+    #app .egap-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+    #egap-scroll-progress{display:none}
+  }
+</style>
+
 </head>
  <body class="h-full overflow-auto">
   <div id="app" class="w-full h-full overflow-auto scroll-smooth relative" style="background-color: #F8FBFE; min-height: 100vh;">
@@ -270,21 +303,21 @@ font-size:15px;
         <i data-lucide="phone" style="width:24px;height:24px;color:white;"></i>
        </div>
        <p class="font-semibold mb-2" style="color: #333;">Teléfono</p>
-       <p id="contact-phone" class="text-sm font-light" style="color: #666;">+52 555 123 4567</p>
+       <p id="contact-phone" class="text-sm font-light" style="color: #666;">+52 220 447 0530</p>
       </div>
       <div class="rounded-xl p-8 text-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e8eef5 100%); border: 1px solid rgba(25, 118, 210, 0.1);">
        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #1976D2, #0d47a1);">
         <i data-lucide="mail" style="width:24px;height:24px;color:white;"></i>
        </div>
        <p class="font-semibold mb-2" style="color: #333;">Correo</p>
-       <p id="contact-email" class="text-sm font-light" style="color: #666;">hola@mipapeleria.com</p>
+       <p id="contact-email" class="text-sm font-light" style="color: #666;">egappapeleriayutiles@gmail.com</p>
       </div>
       <div class="rounded-xl p-8 text-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e8eef5 100%); border: 1px solid rgba(25, 118, 210, 0.1);">
        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #1976D2, #0d47a1);">
         <i data-lucide="map-pin" style="width:24px;height:24px;color:white;"></i>
        </div>
        <p class="font-semibold mb-2" style="color: #333;">Dirección</p>
-       <p id="contact-address" class="text-sm font-light" style="color: #666;">Av. Principal #123, Centro</p>
+       <p id="contact-address" class="text-sm font-light" style="color: #666;">Negrete Poniente 603, Tepeaca, Puebla</p>
       </div>
      </div>
     </div>
@@ -592,7 +625,7 @@ font-size:15px;
         addButton = `<button class="px-4 py-2 rounded-lg text-sm font-semibold transition hover:shadow-md" style="background: linear-gradient(135deg, #1976D2, #0d47a1); color: white; border: none; cursor: pointer;" onclick="abrirDiseños('${p.code}')" title="Ver diseños disponibles"><i data-lucide="users" style="width:16px;height:16px; display:inline; margin-right:6px;"></i>Diseños</button>`;
       }
       return `
-      <div class="product-card rounded-2xl overflow-hidden fade-in flex flex-col bg-white border border-gray-100" style="height: 100%; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+      <div class="product-card rounded-2xl overflow-hidden flex flex-col bg-white border border-gray-100" style="height: 100%; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
         <div class="product-image" style="height: 320px; overflow: hidden;">${displayImage}</div>
         <div class="p-6 flex flex-col flex-grow">
           <span class="product-code text-xs font-mono mb-2" style="color: #999;">${p.code}</span>
@@ -2291,9 +2324,9 @@ font-size:15px;
     store_name: 'Papelería EGAP',
     store_tagline: 'Convierte lo simple en increíble',
     hero_subtitle: 'Aquí no solo encuentras útiles… encuentras el inicio de grandes ideas',
-    contact_phone: '+52 2204470530',
+    contact_phone: '+52 220 447 0530',
     contact_email: 'egappapeleriayutiles@gmail.com',
-    contact_address: 'Negrete poniente #603, Tepeaca, Puebla',
+    contact_address: 'Negrete Poniente 603, Tepeaca, Puebla',
     background_color: '#F8FBFE',
     surface_color: '#E3F2FD',
     text_color: '#000000',
@@ -2316,7 +2349,7 @@ font-size:15px;
     document.getElementById('contact-address').textContent = c('contact_address');
     
     // Actualizar teléfono para WhatsApp
-    telefonoCliente = c('contact_phone');
+    telefonoCliente = '522204470530';
 
     const font = c('font_family');
     document.body.style.fontFamily = `${font}, sans-serif`;
@@ -2427,5 +2460,65 @@ document.addEventListener('click',function(e){
  modal.classList.remove('hidden');
 });
 
+</script>
+
+<script id="egap-sticky-scroll-reveal-script">
+(function(){
+  const app=document.getElementById('app');
+  const nav=document.getElementById('navbar');
+  if(!app||!nav)return;
+  const progress=document.createElement('div');
+  progress.id='egap-scroll-progress';
+  document.body.appendChild(progress);
+
+  // #app es el contenedor desplazable de esta tienda.
+  function updateScroll(){
+    const y=app.scrollTop||window.scrollY||0;
+    nav.classList.toggle('nav-scrolled',y>24);
+    const max=app.scrollHeight-app.clientHeight;
+    const pct=max>0?(y/max)*100:0;
+    progress.style.width=Math.max(0,Math.min(100,pct))+'%';
+  }
+  app.addEventListener('scroll',updateScroll,{passive:true});
+  window.addEventListener('scroll',updateScroll,{passive:true});
+  window.addEventListener('resize',updateScroll);
+  updateScroll();
+
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const seen=new WeakSet();
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      entry.target.classList.toggle('egap-visible',entry.isIntersecting);
+    });
+  },{root:app,threshold:0.10,rootMargin:'0px 0px -35px 0px'});
+
+  function register(){
+    const selectors=[
+      '#app > section:not([id$="-modal"])',
+      '#app > section:not([id$="-modal"]) > div',
+      '#app > section:not([id$="-modal"]) h2',
+      '#app > section:not([id$="-modal"]) h3',
+      // Las tarjetas del catálogo se actualizan al filtrar; conservan su animación propia.
+      '#contacto .grid > div'
+    ].join(',');
+    app.querySelectorAll(selectors).forEach((el,index)=>{
+      if(seen.has(el))return;
+      // El catálogo y todos sus contenedores quedan fuera del scroll reveal.
+      // Así, al filtrar o volver a 'Todos', ningún ancestro puede ocultar las tarjetas.
+      const catalogGrid = document.getElementById('products-grid');
+      if(el.closest('[id$="-modal"]') || el.closest('#products-grid') || (catalogGrid && el.contains(catalogGrid)))return;
+      seen.add(el);
+      el.classList.add('egap-reveal');
+      if(el.matches('#contacto .grid > div')){
+        el.style.setProperty('--egap-delay',(index%3)*100+'ms');
+      }
+      observer.observe(el);
+    });
+  }
+  register();
+  // El catálogo se dibuja desde JavaScript; observar también las tarjetas nuevas.
+  const mutation=new MutationObserver(()=>register());
+  mutation.observe(app,{childList:true,subtree:true});
+})();
 </script>
 
